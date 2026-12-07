@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Технология, 5 класс — Контроль и оценка качества изделий из древесины (07.12.2026)</title>
+  <style>
+    :root {
+      --bg: #f8f5f0;
+      --surface: #ffffff;
+      --surface-alt: #fdfbf7;
+      --primary: #92400e;
+      --primary-mid: #b45309;
+      --primary-light: #fef3c7;
+      --secondary: #0f766e;
+      --secondary-light: #ccfbf1;
+      --accent: #2563eb;
+      --accent-light: #dbeafe;
+      --success: #15803d;
+      --success-light: #dcfce7;
+      --danger: #b91c1c;
+      --danger-light: #fee2e2;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: #d6d3d1;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(28, 25, 23, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.56;
+      font-size: 16px;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .lesson-header {
+      background: linear-gradient(135deg, #78350f 0%, #b45309 55%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .lesson-header h1 {
+      font-size: clamp(20px, 4vw, 27px);
+      line-height: 1.28;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lesson-subtitle {
+      font-size: 14px;
+      color: #fef3c7;
+    }
+
+    /* Progress bar */
+    .progress-wrapper {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e7e5e4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 25%;
+      background: linear-gradient(90deg, #b45309, #0f766e);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      min-height: 50px;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn small {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active {
+      border-color: var(--primary-mid);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .tab-btn.active small {
+      color: var(--primary);
+    }
+
+    .tab-btn.done {
+      border-color: #86efac;
+    }
+
+    /* Stage panels */
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      font-size: 20px;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      color: var(--text);
+      margin: 14px 0 8px;
+    }
+
+    .card p {
+      margin-bottom: 10px;
+    }
+
+    .card ul, .card ol {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Courier New", monospace;
+      background: #f5f5f4;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 14px;
+      color: #1c1917;
+      border: 1px solid #e7e5e4;
+    }
+
+    .callout {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary-mid);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    .callout-info {
+      background: var(--secondary-light);
+      border-left: 4px solid var(--secondary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+
+    /* Mind Map */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .mm-node {
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .mm-node:hover, .mm-node.selected {
+      border-color: var(--primary-mid);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .mm-detail-box {
+      background: #fdfbf7;
+      border: 2px solid var(--primary-mid);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .mm-detail-box h4 {
+      color: var(--primary);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f5f5f4;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:nth-child(even) td {
+      background: #fafaf9;
+    }
+
+    /* Interactive SVG & Controls */
+    .svg-stage {
+      background: #fafaf9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .step-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .step-chip {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .step-chip.active {
+      background: var(--primary-mid);
+      border-color: var(--primary-mid);
+      color: #ffffff;
+    }
+
+    /* Safety Cards */
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .safety-card {
+      border: 1.5px solid #fcd34d;
+      background: #fffbeb;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    .safety-card strong {
+      display: block;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary-mid);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary);
+    }
+
+    .btn-secondary {
+      background: #e7e5e4;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #d6d3d1;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    /* Practice Tasks */
+    .sort-item {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sort-item-text {
+      font-weight: 600;
+      font-size: 15px;
+      flex: 1 1 260px;
+    }
+
+    .sort-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .choice-pill {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .choice-pill.picked {
+      background: var(--primary-mid);
+      border-color: var(--primary-mid);
+      color: #ffffff;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .calc-field select, .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+    }
+
+    /* Quiz */
+    .quiz-question {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: var(--surface-alt);
+    }
+
+    .quiz-question h4 {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .option-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary-mid);
+      flex-shrink: 0;
+    }
+
+    .q-explain {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .q-explain.correct {
+      display: block;
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .q-explain.wrong {
+      display: block;
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    /* Result Certificate */
+    .result-card {
+      display: none;
+      border: 3px solid var(--primary-mid);
+      border-radius: 16px;
+      padding: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #fdfbf7 100%);
+      margin-top: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 10px 0;
+    }
+
+    .grade-5 { background: #dcfce7; color: #15803d; border: 2px solid #22c55e; }
+    .grade-4 { background: #dbeafe; color: #1d4ed8; border: 2px solid #3b82f6; }
+    .grade-3 { background: #fef3c7; color: #b45309; border: 2px solid #f59e0b; }
+    .grade-2 { background: #fee2e2; color: #b91c1c; border: 2px solid #ef4444; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="lesson-header">
+      <div class="meta-badges">
+        <span class="badge">Предмет: Технология</span>
+        <span class="badge">5 класс</span>
+        <span class="badge">Дата урока: 07.12.2026</span>
+        <span class="badge">Время: 45 минут</span>
+      </div>
+      <h1>Контроль и оценка качества изделий из древесины</h1>
+      <p class="lesson-subtitle">Интерактивный модуль: узнайте показатели качества деревянных изделий, научитесь пользоваться контрольными инструментами, проверьте детали как специалист ОТК и получите оценку.</p>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-wrapper">
+      <div class="progress-top">
+        <span id="stageLabel">Этап 1 из 4: Показатели качества и виды брака</span>
+        <span id="progressPercent">25%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Stage Navigation -->
+    <nav class="nav-tabs" aria-label="Этапы урока">
+      <button class="tab-btn active" data-stage="1" onclick="goToStage(1)">
+        <span>1. Ментальная карта</span>
+        <small>Показатели и виды брака (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="2" onclick="goToStage(2)">
+        <span>2. Методы контроля</span>
+        <small>Инструменты и ТБ (10 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="3" onclick="goToStage(3)">
+        <span>3. Практикум ОТК</span>
+        <small>3 тренажёра (15 мин)</small>
+      </button>
+      <button class="tab-btn" data-stage="4" onclick="goToStage(4)">
+        <span>4. Самоконтроль</span>
+        <small>Итоговый тест (10 мин)</small>
+      </button>
+    </nav>
+
+    <!-- STAGE 1 -->
+    <section class="stage-panel active" id="stage-1">
+      <div class="card">
+        <h2>1. Что такое качество изделия и зачем нужен контроль?</h2>
+        <p><strong>Качество изделия</strong> — это совокупность свойств, которые определяют, насколько хорошо готовая вещь соответствует своему назначению, чертежу и требованиям красоты и безопасности.</p>
+        <p><strong>Контроль качества</strong> проводят не только в самом конце работы, но и на каждом этапе: перед началом (проверка древесины на трещины и сучки), во время обработки (после пиления, строгания, сверления) и при приёмке готового изделия. На предприятиях этим занимается <strong>ОТК — Отдел технического контроля</strong>.</p>
+
+        <!-- SVG Mind Map -->
+        <div class="svg-stage">
+          <svg viewBox="0 0 760 225" width="760" height="225" role="img" aria-label="Схема показателей качества изделия из древесины">
+            <rect x="195" y="10" width="370" height="48" rx="12" fill="#92400e"/>
+            <text x="380" y="32" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">КАЧЕСТВО ИЗДЕЛИЯ ИЗ ДРЕВЕСИНЫ</text>
+            <text x="380" y="49" text-anchor="middle" fill="#fef3c7" font-size="12">4 главных критерия проверки готовой работы</text>
+
+            <line x1="270" y1="58" x2="105" y2="96" stroke="#78716c" stroke-width="2.2"/>
+            <line x1="345" y1="58" x2="290" y2="96" stroke="#78716c" stroke-width="2.2"/>
+            <line x1="415" y1="58" x2="475" y2="96" stroke="#78716c" stroke-width="2.2"/>
+            <line x1="490" y1="58" x2="655" y2="96" stroke="#78716c" stroke-width="2.2"/>
+
+            <rect x="20" y="96" width="170" height="44" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+            <text x="105" y="123" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">Точность размеров</text>
+
+            <rect x="205" y="96" width="170" height="44" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+            <text x="290" y="123" text-anchor="middle" fill="#115e59" font-size="14" font-weight="bold">Форма и углы</text>
+
+            <rect x="390" y="96" width="170" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="475" y="123" text-anchor="middle" fill="#92400e" font-size="14" font-weight="bold">Чистота и отделка</text>
+
+            <rect x="575" y="96" width="165" height="44" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <text x="657" y="123" text-anchor="middle" fill="#14532d" font-size="14" font-weight="bold">Прочность сборки</text>
+
+            <text x="105" y="164" text-anchor="middle" fill="#44403c" font-size="12">• Совпадение с</text>
+            <text x="105" y="182" text-anchor="middle" fill="#44403c" font-size="12">чертежом в пределах</text>
+            <text x="105" y="200" text-anchor="middle" fill="#44403c" font-size="12">допуска (&plusmn;1..2 мм)</text>
+
+            <text x="290" y="164" text-anchor="middle" fill="#44403c" font-size="12">• Прямые углы 90&deg;</text>
+            <text x="290" y="182" text-anchor="middle" fill="#44403c" font-size="12">• Ровные кромки</text>
+            <text x="290" y="200" text-anchor="middle" fill="#44403c" font-size="12">• Совпадение с шаблоном</text>
+
+            <text x="475" y="164" text-anchor="middle" fill="#44403c" font-size="12">• Гладкая шлифовка</text>
+            <text x="475" y="182" text-anchor="middle" fill="#44403c" font-size="12">• Нет заноз и сколов</text>
+            <text x="475" y="200" text-anchor="middle" fill="#44403c" font-size="12">• Ровный слой лака</text>
+
+            <text x="657" y="164" text-anchor="middle" fill="#44403c" font-size="12">• Нет шатания деталей</text>
+            <text x="657" y="182" text-anchor="middle" fill="#44403c" font-size="12">• Плотные стыки</text>
+            <text x="657" y="200" text-anchor="middle" fill="#44403c" font-size="12">• Шляпки утоплены</text>
+          </svg>
+        </div>
+
+        <div class="callout-info">
+          <strong>Интерактивная ментальная карта:</strong> нажимайте на карточки ниже, чтобы подробно разобрать каждый вид контроля и понятия «допуск» и «брак».
+        </div>
+
+        <div class="mindmap-grid" id="mindmapNodes">
+          <button class="mm-node selected" onclick="selectMindNode(0, this)">
+            <span>1. Визуальный контроль (осмотр)</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(1, this)">
+            <span>2. Измерительный контроль</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(2, this)">
+            <span>3. Проверка углов и плоскостей</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(3, this)">
+            <span>4. Что такое допуск размера?</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(4, this)">
+            <span>5. Проверка прочности и сборки</span>
+            <span>&#9662;</span>
+          </button>
+          <button class="mm-node" onclick="selectMindNode(5, this)">
+            <span>6. Исправимый и неисправимый брак</span>
+            <span>&#9662;</span>
+          </button>
+        </div>
+
+        <div class="mm-detail-box" id="mmDetailBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Сравнение исправимого и неисправимого брака</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Признак</th>
+                <th>Исправимый брак</th>
+                <th>Неисправимый брак</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Определение</strong></td>
+                <td>Дефект, который можно устранить дополнительной обработкой без изготовления новой детали</td>
+                <td>Дефект, при котором деталь уже невозможно привести в соответствие с чертежом</td>
+              </tr>
+              <tr>
+                <td><strong>Примеры дефектов</strong></td>
+                <td>Деталь длиннее на 2–3 мм; шероховатость и заусенцы на кромке; неровно покрашенный участок; слегка выступающая шляпка гвоздя</td>
+                <td>Деталь отпилена короче чертежа (не хватает материала); сквозная трещина или раскол заготовки; отверстие просверлено не в том месте</td>
+              </tr>
+              <tr>
+                <td><strong>Действия мастера</strong></td>
+                <td>Допилить лишнее, зашлифовать наждачной бумагой, перекрасить или докрутить крепёж</td>
+                <td>Заменить испорченную деталь на новую заготовку (а испорченную использовать для меньших изделий)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <span></span>
+        <button class="btn btn-primary" onclick="goToStage(2)">Перейти к этапу 2: Методы контроля и инструменты &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section class="stage-panel" id="stage-2">
+      <div class="card">
+        <h2>1. Как правильно проверять деталь из древесины? (4 шага)</h2>
+        <p>Рассмотрим пошаговую проверку качества на примере деревянной дощечки (подставки). Переключайте шаги ниже, чтобы увидеть схему проверки:</p>
+
+        <div class="step-controls" id="checkButtons">
+          <button class="step-chip active" onclick="setCheckStep(0, this)">Шаг 1: Линейка и допуск</button>
+          <button class="step-chip" onclick="setCheckStep(1, this)">Шаг 2: Угольник «на просвет»</button>
+          <button class="step-chip" onclick="setCheckStep(2, this)">Шаг 3: Проверка по шаблону</button>
+          <button class="step-chip" onclick="setCheckStep(3, this)">Шаг 4: Поверхность и отделка</button>
+        </div>
+
+        <div class="svg-stage" id="checkSvgContainer"></div>
+        <p id="checkStepDesc" class="callout-info"></p>
+      </div>
+
+      <div class="card">
+        <h2>2. Контрольно-измерительные инструменты столяра</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Инструмент</th>
+                <th>Что проверяет</th>
+                <th>Точность / особенность работы</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Металлическая линейка</strong></td>
+                <td>Длину, ширину и толщину деталей, прямолинейность рёбер</td>
+                <td>Точность до 1 мм; отсчёт ведут строго от нулевого штриха</td>
+              </tr>
+              <tr>
+                <td><strong>Столярный угольник</strong></td>
+                <td>Прямой угол (90&deg;) между смежными кромками и пластями</td>
+                <td>Колодку плотно прижимают к базовой кромке и смотрят на просвет вдоль пера</td>
+              </tr>
+              <tr>
+                <td><strong>Шаблон (лекало)</strong></td>
+                <td>Сложный криволинейный контур (например, ручку разделочной доски)</td>
+                <td>Позволяет быстро и без измерений проверить форму сразу многих одинаковых деталей</td>
+              </tr>
+              <tr>
+                <td><strong>Штангенциркуль / кронциркуль</strong></td>
+                <td>Толщину фанеры, диаметр цилиндрических деталей и отверстий</td>
+                <td>Высокая точность (до 0,1 мм), удобен для проверки круглых деталей и пазов</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Правила техники безопасности при контроле и доводке изделия</h2>
+        <div class="safety-grid">
+          <div class="safety-card">
+            <strong>1. Остерегайтесь заноз!</strong>
+            Никогда не проводите голой ладонью с сильным нажимом по необработанной или только что отпиленной кромке древесины — сначала осмотрите её глазами и зачистите шлифовальной шкуркой.
+          </div>
+          <div class="safety-card">
+            <strong>2. Закрепляйте деталь при доработке</strong>
+            Если при проверке найден лишний припуск или заусенец, надёжно зажмите деталь в зажиме верстака, прежде чем брать напильник или рубанок.
+          </div>
+          <div class="safety-card">
+            <strong>3. Убирайте опилки щёткой</strong>
+            Перед проверкой качества шлифовки и перед покрытием лаком смахивайте древесную пыль щёткой-смёткой, а не сдувайте её (пыль может попасть в глаза).
+          </div>
+          <div class="safety-card">
+            <strong>4. Проверка крепежа</strong>
+            Убедитесь, что концы гвоздей и шурупов не выходят наружу с обратной стороны детали — выступающие острия травмоопасны.
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(1)">&larr; Назад к этапу 1</button>
+        <button class="btn btn-primary" onclick="goToStage(3)">Перейти к этапу 3: Практикум ОТК &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section class="stage-panel" id="stage-3">
+      <!-- Practice 1: Defect Classification -->
+      <div class="card">
+        <h2>Тренажёр 1. «Служба ОТК»: исправимый или неисправимый брак?</h2>
+        <p>Представьте, что вы контролёр качества на мебельном производстве. Определите для каждого из 6 дефектов, можно ли исправить деталь или её придётся заменить:</p>
+        <div id="sortContainer"></div>
+        <button class="btn btn-primary" onclick="checkSortTask()">Проверить заключение ОТК</button>
+        <div class="feedback-box" id="sortFeedback"></div>
+      </div>
+
+      <!-- Practice 2: Tool Matching -->
+      <div class="card">
+        <h2>Тренажёр 2. Подбери правильный способ контроля</h2>
+        <p>Выберите инструмент или метод, который лучше всего подходит для каждой задачи проверки:</p>
+        <div id="toolContainer"></div>
+        <button class="btn btn-primary" onclick="checkToolTask()">Проверить подбор инструментов</button>
+        <div class="feedback-box" id="toolFeedback"></div>
+      </div>
+
+      <!-- Practice 3: Tolerance Check Simulator -->
+      <div class="card">
+        <h2>Тренажёр 3. Проверка деталей по чертежу и допуску</h2>
+        <p><strong>Задание контролёра:</strong> по чертежу длина деревянной полочки должна составлять <strong>180 мм</strong>. Допустимое отклонение (допуск) составляет <strong>&plusmn;2 мм</strong> (это значит, что годными считаются детали длиной от <strong>178 мм до 182 мм</strong> включительно).</p>
+        <p>Вы измерили линейкой 3 готовые детали разных учеников. Вынесите правильный вердикт по каждой детали:</p>
+
+        <div class="callout">
+          <strong>Памятка приёмки:</strong><br>
+          • От <strong>178 мм до 182 мм</strong> &rarr; <strong>Годная деталь</strong> (соответствует чертежу).<br>
+          • Длиннее <strong>182 мм</strong> &rarr; <strong>Исправимый брак</strong> (лишнее можно аккуратно отпилить или сошлифовать).<br>
+          • Короче <strong>178 мм</strong> &rarr; <strong>Неисправимый брак</strong> (нарастить отпиленную древесину нельзя).
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="tol1">1. Деталь № 1 имеет длину 181 мм:</label>
+            <select id="tol1">
+              <option value="">-- Выберите вердикт --</option>
+              <option value="ok">Годная деталь</option>
+              <option value="fix">Исправимый брак (подрезать)</option>
+              <option value="bad">Неисправимый брак (заменить)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="tol2">2. Деталь № 2 имеет длину 185 мм:</label>
+            <select id="tol2">
+              <option value="">-- Выберите вердикт --</option>
+              <option value="ok">Годная деталь</option>
+              <option value="fix">Исправимый брак (подрезать)</option>
+              <option value="bad">Неисправимый брак (заменить)</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="tol3">3. Деталь № 3 имеет длину 175 мм:</label>
+            <select id="tol3">
+              <option value="">-- Выберите вердикт --</option>
+              <option value="ok">Годная деталь</option>
+              <option value="fix">Исправимый брак (подрезать)</option>
+              <option value="bad">Неисправимый брак (заменить)</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="checkToleranceTask()">Проверить приёмку деталей</button>
+        <div class="feedback-box" id="toleranceFeedback"></div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(2)">&larr; Назад к этапу 2</button>
+        <button class="btn btn-primary" onclick="goToStage(4)">Перейти к этапу 4: Итоговый тест &rarr;</button>
+      </div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section class="stage-panel" id="stage-4">
+      <div class="card">
+        <h2>Итоговый самоконтроль по теме урока</h2>
+        <p>Ответьте на 7 вопросов, чтобы проверить знания и получить итоговую школьную отметку.</p>
+
+        <div class="calc-grid" style="margin-bottom: 16px;">
+          <div class="calc-field">
+            <label for="studentName">Фамилия и имя ученика (по желанию):</label>
+            <input type="text" id="studentName" class="text-input" placeholder="Например: Орлов Кирилл">
+          </div>
+          <div class="calc-field">
+            <label for="studentClass">Класс:</label>
+            <input type="text" id="studentClass" class="text-input" value="5 класс">
+          </div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+          <button class="btn btn-success" onclick="gradeQuiz()">Завершить тест и получить оценку</button>
+          <button class="btn btn-secondary" onclick="resetQuiz()">Очистить ответы</button>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-card" id="resultCard">
+          <h2>Результат прохождения урока</h2>
+          <p><strong>Предмет:</strong> Технология &bull; <span id="resClass">5 класс</span></p>
+          <p><strong>Тема урока:</strong> Контроль и оценка качества изделий из древесины</p>
+          <p><strong>Дата создания урока:</strong> 07.12.2026</p>
+          <p id="resStudentRow" style="display: none;"><strong>Ученик:</strong> <span id="resStudentName"></span></p>
+          <hr style="border: none; border-top: 1px solid #d6d3d1; margin: 12px 0;">
+          <p><strong>Выполнение практикума ОТК:</strong> <span id="resPracticeStatus">0 из 3 тренажёров</span></p>
+          <p><strong>Результат итогового теста:</strong> <span id="resScoreText">0 из 7 (0%)</span></p>
+          <div id="resGradeBadge" class="grade-badge grade-5">Оценка: 5 (Отлично)</div>
+          <p style="font-size: 14px; color: #57534e; margin-top: 8px;">Совет: сделайте скриншот этого окна и отправьте преподавателю для выставления оценки в журнал.</p>
+          <div style="margin-top: 14px;">
+            <button class="btn btn-primary" onclick="resetQuiz()">Пройти тест заново</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-secondary" onclick="goToStage(3)">&larr; Назад к практикуму</button>
+        <span></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Stage Management
+    const stageTitles = {
+      1: "Этап 1 из 4: Показатели качества и виды брака",
+      2: "Этап 2 из 4: Методы контроля, инструменты и техника безопасности",
+      3: "Этап 3 из 4: Интерактивный практикум ОТК (3 тренажёра)",
+      4: "Этап 4 из 4: Итоговый самоконтроль и оценка"
+    };
+
+    function goToStage(num) {
+      document.querySelectorAll('.stage-panel').forEach(function(p) {
+        p.classList.remove('active');
+      });
+      document.getElementById('stage-' + num).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        var s = Number(btn.getAttribute('data-stage'));
+        btn.classList.toggle('active', s === num);
+        if (s < num) btn.classList.add('done');
+      });
+
+      document.getElementById('stageLabel').textContent = stageTitles[num];
+      document.getElementById('progressPercent').textContent = (num * 25) + '%';
+      document.getElementById('progressFill').style.width = (num * 25) + '%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Stage 1: Mind Map Data
+    const mindNodesData = [
+      {
+        title: "1. Визуальный контроль (внешний осмотр)",
+        body: "<p>Самый первый и быстрый способ проверки, который выполняют невооружённым глазом при хорошем освещении.</p><ul><li>Выявляют <strong>трещины, сколы, выпадающие сучки, вмятины, царапины</strong>, следы клея и подтёки краски или лака.</li><li>Проводится до начала работы (отбраковка плохой доски) и после завершения отделки.</li></ul>"
+      },
+      {
+        title: "2. Измерительный контроль",
+        body: "<p>Проверка точных размеров детали (длины, ширины, толщины, диаметра отверстий) и сравнение их с цифрами на <strong>чертеже</strong> или в <strong>технологической карте</strong>.</p><ul><li>Для деталей из древесины в 5 классе используют металлическую линейку, рулетку и штангенциркуль.</li></ul>"
+      },
+      {
+        title: "3. Проверка углов и прямолинейности",
+        body: "<p>Даже если длина и ширина верны, прямоугольная деталь может оказаться перекошенной (в виде ромба или трапеции).</p><ul><li>Прямые углы (90&deg;) проверяют <strong>столярным угольником</strong>, прикладывая его к кромкам «на просвет».</li><li>Ровность поверхности проверяют ребром линейки (не должно быть просвета, бугров или ямок).</li></ul>"
+      },
+      {
+        title: "4. Понятие допуска (точности обработки)",
+        body: "<p>Изготовить деталь абсолютно идеально (до тысячной доли миллиметра) вручную невозможно. Поэтому на чертеже допускают небольшое отклонение — <strong>допуск</strong>.</p><ul><li>В школьной мастерской для деревянных деталей допуск обычно составляет <strong>&plusmn;1...2 мм</strong>. Например, для размера <code>100 &plusmn; 1 мм</code> годны детали от <code>99 мм</code> до <code>101 мм</code>.</li></ul>"
+      },
+      {
+        title: "5. Проверка прочности сборки и безопасности",
+        body: "<p>Готовое составное изделие (подставку, скворечник, ящичек) проверяют на устойчивость и прочность:</p><ul><li>Детали не должны шататься и иметь щелей в стыках; шляпки гвоздей и шурупов должны быть аккуратно утоплены, а острые концы не должны торчать с обратной стороны.</li></ul>"
+      },
+      {
+        title: "6. Брак: исправимый и неисправимый",
+        body: "<p><strong>Брак</strong> — это изделие или деталь с дефектами, которые не позволяют использовать его по назначению.</p><ul><li><strong>Исправимый брак:</strong> лишний припуск, шероховатость, заусенцы — можно исправить напильником или шлифовальной шкуркой.</li><li><strong>Неисправимый брак:</strong> деталь отпилена слишком коротко или раскололась пополам — деталь нужно изготавливать заново.</li></ul>"
+      }
+    ];
+
+    function selectMindNode(index, btnEl) {
+      document.querySelectorAll('#mindmapNodes .mm-node').forEach(function(b) {
+        b.classList.remove('selected');
+      });
+      if (btnEl) btnEl.classList.add('selected');
+      var item = mindNodesData[index];
+      document.getElementById('mmDetailBox').innerHTML = "<h4>" + item.title + "</h4>" + item.body;
+    }
+
+    // Stage 2: Interactive 4-Step Inspection Visualizer
+    const checkSteps = [
+      {
+        desc: "<strong>Шаг 1. Измерение линейкой и сравнение с чертежом:</strong> совместите нулевой штрих металлической линейки с левым краем детали и считайте размер у правого края. Если по чертежу <code>150 &plusmn; 1 мм</code>, а на линейке <code>150 мм</code> — деталь годная!",
+        svg: '<svg viewBox="0 0 680 175" width="680" height="175"><rect x="110" y="42" width="460" height="58" rx="4" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/><text x="340" y="76" text-anchor="middle" fill="#78350f" font-size="14" font-weight="bold">Деревянная заготовка (по чертежу: 150 &plusmn; 1 мм)</text><rect x="110" y="100" width="490" height="32" fill="#e2e8f0" stroke="#475569" stroke-width="2"/><line x1="110" y1="100" x2="110" y2="118" stroke="#0f172a" stroke-width="2"/><text x="110" y="128" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="bold">0</text><line x1="263" y1="100" x2="263" y2="116" stroke="#0f172a" stroke-width="1.5"/><text x="263" y="128" text-anchor="middle" fill="#0f172a" font-size="11">50</text><line x1="416" y1="100" x2="416" y2="116" stroke="#0f172a" stroke-width="1.5"/><text x="416" y="128" text-anchor="middle" fill="#0f172a" font-size="11">100</text><line x1="570" y1="100" x2="570" y2="118" stroke="#15803d" stroke-width="2.5"/><text x="570" y="128" text-anchor="middle" fill="#15803d" font-size="11" font-weight="bold">150 мм</text><text x="340" y="158" text-anchor="middle" fill="#15803d" font-size="13" font-weight="bold">Размер в пределах допуска &rArr; проверка пройдена</text></svg>'
+      },
+      {
+        desc: "<strong>Шаг 2. Проверка прямого угла столярным угольником «на просвет»:</strong> плотно прижмите толстую колодку угольника к одной кромке и посмотрите на стык пера со второй кромкой против света. Если свет не пробивается — угол ровно <strong>90&deg;</strong>; если видна клиновидная щель — кромку нужно выровнять.",
+        svg: '<svg viewBox="0 0 680 180" width="680" height="180"><rect x="75" y="45" width="160" height="90" fill="#fde68a" stroke="#92400e" stroke-width="2"/><rect x="55" y="135" width="190" height="22" fill="#475569"/><rect x="55" y="30" width="20" height="105" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/><text x="155" y="95" text-anchor="middle" fill="#15803d" font-size="14" font-weight="bold">90&deg; — Верно!</text><text x="155" y="172" text-anchor="middle" fill="#15803d" font-size="12" font-weight="bold">Просвета нет</text><polygon points="445,45 595,45 595,135 430,135" fill="#fde68a" stroke="#92400e" stroke-width="2"/><rect x="410" y="135" width="195" height="22" fill="#475569"/><rect x="410" y="30" width="20" height="105" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/><polygon points="430,45 445,45 430,135" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/><text x="515" y="95" text-anchor="middle" fill="#b91c1c" font-size="14" font-weight="bold">Перекос!</text><text x="515" y="172" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="bold">Виден просвет &rarr; доработать</text></svg>'
+      },
+      {
+        desc: "<strong>Шаг 3. Контроль криволинейной формы по шаблону:</strong> для фигурных деталей (разделочная доска, подставка под горячее) сверху накладывают картонный или фанерный шаблон. Все выступающие участки обводят карандашом и аккуратно стачивают рашпилем или шлифовальной шкуркой.",
+        svg: '<svg viewBox="0 0 680 175" width="680" height="175"><path d="M 150 55 L 430 55 Q 470 55 470 90 Q 470 125 430 125 L 150 125 Q 115 125 115 90 Q 115 55 150 55 Z" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/><path d="M 160 63 L 420 63 Q 455 63 455 90 Q 455 117 420 117 L 160 117 Q 130 117 130 90 Q 130 63 160 63 Z" fill="#dbeafe" fill-opacity="0.7" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6,3"/><circle cx="165" cy="90" r="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/><text x="310" y="95" text-anchor="middle" fill="#1e3a8a" font-size="14" font-weight="bold">Контрольный шаблон (синий контур)</text><text x="340" y="154" text-anchor="middle" fill="#92400e" font-size="13" font-weight="bold">Жёлтая полоса снаружи шаблона — лишний припуск для зачистки</text></svg>'
+      },
+      {
+        desc: "<strong>Шаг 4. Контроль чистоты поверхности и отделки:</strong> осматривают пласти и торцы на отсутствие царапин, сколов, заноз и нешлифованных мест. При лакировании или окрашивании покрытие должно быть равномерным, без потёков и пропусков.",
+        svg: '<svg viewBox="0 0 680 175" width="680" height="175"><rect x="115" y="34" width="450" height="86" rx="10" fill="#f59e0b" fill-opacity="0.28" stroke="#92400e" stroke-width="2.5"/><line x1="130" y1="54" x2="550" y2="54" stroke="#b45309" stroke-width="1.2" opacity="0.5"/><line x1="130" y1="76" x2="550" y2="76" stroke="#b45309" stroke-width="1.2" opacity="0.5"/><line x1="130" y1="98" x2="550" y2="98" stroke="#b45309" stroke-width="1.2" opacity="0.5"/><circle cx="215" cy="77" r="18" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/><text x="215" y="83" text-anchor="middle" fill="#15803d" font-size="16" font-weight="bold">&#10004;</text><text x="375" y="72" text-anchor="middle" fill="#14532d" font-size="14" font-weight="bold">Поверхность гладкая, кромки скруглены</text><text x="375" y="93" text-anchor="middle" fill="#14532d" font-size="13">Лаковое покрытие ровное, без потёков</text><text x="340" y="152" text-anchor="middle" fill="#0f766e" font-size="13" font-weight="bold">Изделие безопасно и готово к оценке!</text></svg>'
+      }
+    ];
+
+    function setCheckStep(idx, btnEl) {
+      document.querySelectorAll('#checkButtons .step-chip').forEach(function(b) {
+        b.classList.remove('active');
+      });
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('checkSvgContainer').innerHTML = checkSteps[idx].svg;
+      document.getElementById('checkStepDesc').innerHTML = checkSteps[idx].desc;
+    }
+
+    // Stage 3 — Practice 1: Fixable vs Unfixable Defects
+    const sortItemsData = [
+      { id: 0, text: "На кромке фанерной заготовки остались шероховатости и заусенцы после пиления", type: "fix" },
+      { id: 1, text: "Деревянный брусок отпилен на 8 мм короче размера на чертеже", type: "bad" },
+      { id: 2, text: "Заготовка оказалась на 3 мм шире, чем указано на чертеже", type: "fix" },
+      { id: 3, text: "Вдоль всей детали прошла глубокая сквозная трещина (деталь раскололась)", type: "bad" },
+      { id: 4, text: "После покраски на уголке дощечки образовался небольшой потёк краски", type: "fix" },
+      { id: 5, text: "Сквозное отверстие диаметром 10 мм просверлено в неправильном месте", type: "bad" }
+    ];
+    const userSortAnswers = {};
+    let practiceSolved = [false, false, false];
+
+    function renderSortTask() {
+      var container = document.getElementById('sortContainer');
+      container.innerHTML = sortItemsData.map(function(item) {
+        return '<div class="sort-item">' +
+          '<div class="sort-item-text">' + item.text + '</div>' +
+          '<div class="sort-btns">' +
+            '<button class="choice-pill" id="sort-' + item.id + '-fix" onclick="pickSort(' + item.id + ', \'fix\')">Исправимый брак</button>' +
+            '<button class="choice-pill" id="sort-' + item.id + '-bad" onclick="pickSort(' + item.id + ', \'bad\')">Неисправимый брак</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function pickSort(id, val) {
+      userSortAnswers[id] = val;
+      document.getElementById('sort-' + id + '-fix').classList.toggle('picked', val === 'fix');
+      document.getElementById('sort-' + id + '-bad').classList.toggle('picked', val === 'bad');
+    }
+
+    function checkSortTask() {
+      var fb = document.getElementById('sortFeedback');
+      if (Object.keys(userSortAnswers).length < sortItemsData.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Определите вид брака для всех 6 ситуаций перед проверкой.";
+        return;
+      }
+      var correct = 0;
+      sortItemsData.forEach(function(item) {
+        if (userSortAnswers[item.id] === item.type) correct++;
+      });
+      if (correct === sortItemsData.length) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Отлично! Все 6 дефектов классифицированы безошибочно (6 из 6). Вы готовы работать в ОТК!";
+        practiceSolved[0] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Верно определено " + correct + " из 6. Помните: лишний материал, заусенцы и потёк краски можно исправить, а нехватку длины, раскол и лишнее отверстие — нельзя.";
+      }
+    }
+
+    // Stage 3 — Practice 2: Tool Matching
+    const toolItemsData = [
+      { id: 0, text: "Проверить, равен ли угол между кромками дощечки ровно 90°", type: "ugol" },
+      { id: 1, text: "Узнать точную длину и ширину прямоугольной заготовки в миллиметрах", type: "lin" },
+      { id: 2, text: "Проверить фигурный контур ручки разделочной доски", type: "shab" },
+      { id: 3, text: "Обнаружить трещины, выпадающие сучки и потёки лака на поверхности", type: "vis" },
+      { id: 4, text: "Проверить, не перекошен ли торец бруска после строгания («на просвет»)", type: "ugol" }
+    ];
+    const userToolAnswers = {};
+
+    function renderToolTask() {
+      var container = document.getElementById('toolContainer');
+      container.innerHTML = toolItemsData.map(function(item) {
+        return '<div class="sort-item">' +
+          '<div class="sort-item-text">' + item.text + '</div>' +
+          '<div class="sort-btns">' +
+            '<button class="choice-pill" id="tool-' + item.id + '-lin" onclick="pickTool(' + item.id + ', \'lin\')">Линейка</button>' +
+            '<button class="choice-pill" id="tool-' + item.id + '-ugol" onclick="pickTool(' + item.id + ', \'ugol\')">Угольник</button>' +
+            '<button class="choice-pill" id="tool-' + item.id + '-shab" onclick="pickTool(' + item.id + ', \'shab\')">Шаблон</button>' +
+            '<button class="choice-pill" id="tool-' + item.id + '-vis" onclick="pickTool(' + item.id + ', \'vis\')">Осмотр</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function pickTool(id, val) {
+      userToolAnswers[id] = val;
+      ['lin', 'ugol', 'shab', 'vis'].forEach(function(k) {
+        document.getElementById('tool-' + id + '-' + k).classList.toggle('picked', val === k);
+      });
+    }
+
+    function checkToolTask() {
+      var fb = document.getElementById('toolFeedback');
+      if (Object.keys(userToolAnswers).length < toolItemsData.length) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Выберите инструмент или метод для всех 5 задач контроля.";
+        return;
+      }
+      var correct = 0;
+      toolItemsData.forEach(function(item) {
+        if (userToolAnswers[item.id] === item.type) correct++;
+      });
+      if (correct === toolItemsData.length) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Превосходно! Все 5 инструментов контроля подобраны абсолютно точно (5 из 5).";
+        practiceSolved[1] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Верно подобрано " + correct + " из 5. Вспомните: прямые углы и торцы проверяют угольником, линейные размеры — линейкой, кривые контуры — шаблоном, трещины и лак — осмотром.";
+      }
+    }
+
+    // Stage 3 — Practice 3: Tolerance Check
+    function checkToleranceTask() {
+      var t1 = document.getElementById('tol1').value;
+      var t2 = document.getElementById('tol2').value;
+      var t3 = document.getElementById('tol3').value;
+      var fb = document.getElementById('toleranceFeedback');
+
+      if (!t1 || !t2 || !t3) {
+        fb.className = "feedback-box err";
+        fb.textContent = "Вынесите решение по всем трём деталям.";
+        return;
+      }
+
+      if (t1 === "ok" && t2 === "fix" && t3 === "bad") {
+        fb.className = "feedback-box ok";
+        fb.textContent = "Безупречно! 181 мм попадает в допуск 178–182 мм (годная); 185 мм длиннее на 3–5 мм (исправимый брак — можно подрезать); 175 мм короче минимума 178 мм (неисправимый брак).";
+        practiceSolved[2] = true;
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Есть ошибка в приёмке. Допуск 180 ± 2 мм даёт диапазон 178–182 мм: 181 мм — годная; 185 мм — исправимый брак (длиннее); 175 мм — неисправимый брак (короче нормы).";
+      }
+    }
+
+    // Stage 4: Quiz Data (7 questions, 5th grade)
+    const quizData = [
+      {
+        type: "single",
+        q: "1. Как называется служба на производстве, которая проверяет готовые изделия на соответствие чертежам и стандартам?",
+        options: [
+          "ОТК (Отдел технического контроля)",
+          "СТО (Станция технического обслуживания)",
+          "МЧС (Служба спасения)",
+          "КБ (Конструкторское бюро)"
+        ],
+        answer: 0,
+        explain: "ОТК — Отдел технического контроля, отвечающий за проверку качества материалов и готовых изделий."
+      },
+      {
+        type: "single",
+        q: "2. Каким инструментом проверяют прямой угол (90°) между кромками деревянной заготовки методом «на просвет»?",
+        options: [
+          "Циркулем",
+          "Столярным угольником",
+          "Напильником",
+          "Киянкой"
+        ],
+        answer: 1,
+        explain: "Столярный угольник прикладывают колодкой к одной кромке и проверяют отсутствие просвета вдоль второй кромки."
+      },
+      {
+        type: "single",
+        q: "3. Какой из перечисленных дефектов относится к НЕИСПРАВИМОМУ браку?",
+        options: [
+          "Шероховатость на кромке после пиления",
+          "Деталь оказалась на 2 мм длиннее размера на чертеже",
+          "Деталь отпилена на 10 мм короче размера, указанного на чертеже",
+          "Небольшой подтёк лака на поверхности"
+        ],
+        answer: 2,
+        explain: "Недостающую длину древесины невозможно восстановить обработкой, поэтому деталь приходится изготавливать заново."
+      },
+      {
+        type: "multi",
+        q: "4. Выберите ДВА обязательных показателя высокого качества готового изделия из древесины:",
+        options: [
+          "Соответствие размеров и формы чертежу в пределах допуска",
+          "Наличие выступающих острых концов гвоздей с обратной стороны",
+          "Гладкая отшлифованная поверхность без заноз, сколов и трещин",
+          "Качание и большие зазоры в местах соединения деталей"
+        ],
+        answers: [0, 2],
+        explain: "Качественное изделие точно соответствует чертежу, гладко отшлифовано, безопасно и прочно собрано."
+      },
+      {
+        type: "single",
+        q: "5. Почему при контроле качества необработанной деревянной детали нельзя с нажимом проводить голой ладонью по её кромке?",
+        options: [
+          "Деталь может сломаться от прикосновения",
+          "Можно посадить занозу или порезаться об острый скол древесины",
+          "На древесине сотрётся чертёж",
+          "Древесина станет слишком гладкой"
+        ],
+        answer: 1,
+        explain: "На нешлифованной древесине часто есть заусенцы и сколы, о которые легко посадить занозу."
+      },
+      {
+        type: "number",
+        q: "6. По чертежу ширина деревянной детали равна 60 мм, а допустимое отклонение (допуск) составляет ±2 мм. Какова наименьшая годная ширина детали (в мм)? (Введите только число)",
+        validAnswers: ["58"],
+        explain: "Наименьший годный размер равен 60 − 2 = 58 мм (а наибольший 60 + 2 = 62 мм)."
+      },
+      {
+        type: "single",
+        q: "7. На каком этапе изготовления изделия из древесины необходимо проводить контроль качества?",
+        options: [
+          "Только после того, как изделие покрыто лаком",
+          "Только при покупке доски в магазине",
+          "На всех этапах: выбор заготовки, разметка, обработка, сборка и отделка",
+          "Контроль качества нужен только на крупных заводах, а в школе не нужен"
+        ],
+        answer: 2,
+        explain: "Поэтапный контроль позволяет вовремя заметить и исправить ошибку до того, как деталь окажется окончательно испорченной."
+      }
+    ];
+
+    function renderQuiz() {
+      var container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map(function(item, idx) {
+        var inputsHtml = "";
+        if (item.type === "single") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="radio" name="q_' + idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "multi") {
+          inputsHtml = item.options.map(function(opt, oIdx) {
+            return '<label class="option-label">' +
+              '<input type="checkbox" name="q_' + idx + '" value="' + oIdx + '">' +
+              '<span>' + opt + '</span>' +
+            '</label>';
+          }).join('');
+        } else if (item.type === "number") {
+          inputsHtml = '<input type="text" id="q_num_' + idx + '" class="text-input" placeholder="Введите число (например: 58)">';
+        }
+        return '<div class="quiz-question" id="q_block_' + idx + '">' +
+          '<h4>' + item.q + '</h4>' +
+          inputsHtml +
+          '<div class="q-explain" id="q_exp_' + idx + '"></div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function gradeQuiz() {
+      var score = 0;
+
+      quizData.forEach(function(item, idx) {
+        var expEl = document.getElementById('q_exp_' + idx);
+        var isCorrect = false;
+
+        if (item.type === "single") {
+          var checked = document.querySelector('input[name="q_' + idx + '"]:checked');
+          if (checked && Number(checked.value) === item.answer) {
+            isCorrect = true;
+          }
+        } else if (item.type === "multi") {
+          var checkedNodes = Array.prototype.slice.call(document.querySelectorAll('input[name="q_' + idx + '"]:checked'));
+          var vals = checkedNodes.map(function(n) { return Number(n.value); }).sort(function(a, b) { return a - b; });
+          var expected = item.answers.slice().sort(function(a, b) { return a - b; });
+          if (vals.length === expected.length && vals.every(function(v, i) { return v === expected[i]; })) {
+            isCorrect = true;
+          }
+        } else if (item.type === "number") {
+          var raw = (document.getElementById('q_num_' + idx).value || "").trim().toLowerCase();
+          if (item.validAnswers.indexOf(raw) !== -1) {
+            isCorrect = true;
+          }
+        }
+
+        if (isCorrect) {
+          score++;
+          expEl.className = "q-explain correct";
+          expEl.innerHTML = "<strong>Верно!</strong> " + item.explain;
+        } else {
+          expEl.className = "q-explain wrong";
+          expEl.innerHTML = "<strong>Ошибка.</strong> " + item.explain;
+        }
+      });
+
+      var total = quizData.length;
+      var pct = Math.round((score / total) * 100);
+      var gradeText = "";
+      var gradeClass = "";
+
+      if (pct >= 85) {
+        gradeText = "Оценка: 5 (Отлично)";
+        gradeClass = "grade-5";
+      } else if (pct >= 70) {
+        gradeText = "Оценка: 4 (Хорошо)";
+        gradeClass = "grade-4";
+      } else if (pct >= 50) {
+        gradeText = "Оценка: 3 (Удовлетворительно)";
+        gradeClass = "grade-3";
+      } else {
+        gradeText = "Оценка: 2 (Нужно повторить материал)";
+        gradeClass = "grade-2";
+      }
+
+      var sName = document.getElementById('studentName').value.trim();
+      var sClass = document.getElementById('studentClass').value.trim() || "5 класс";
+      var practiceCount = practiceSolved.filter(Boolean).length;
+
+      document.getElementById('resClass').textContent = sClass;
+      if (sName) {
+        document.getElementById('resStudentName').textContent = sName;
+        document.getElementById('resStudentRow').style.display = "block";
+      } else {
+        document.getElementById('resStudentRow').style.display = "none";
+      }
+
+      document.getElementById('resPracticeStatus').textContent = practiceCount + " из 3 тренажёров выполнено";
+      document.getElementById('resScoreText').textContent = score + " из " + total + " баллов (" + pct + "%)";
+
+      var badge = document.getElementById('resGradeBadge');
+      badge.textContent = gradeText;
+      badge.className = "grade-badge " + gradeClass;
+
+      var resCard = document.getElementById('resultCard');
+      resCard.classList.add('visible');
+      resCard.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+      document.getElementById('resultCard').classList.remove('visible');
+    }
+
+    // Initialize interactive blocks on load
+    selectMindNode(0, document.querySelector('#mindmapNodes .mm-node'));
+    setCheckStep(0, document.querySelector('#checkButtons .step-chip'));
+    renderSortTask();
+    renderToolTask();
+    renderQuiz();
+  </script>
+</body>
+</html>
